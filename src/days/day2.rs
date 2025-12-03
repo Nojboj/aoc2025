@@ -1,4 +1,4 @@
-use std::fs;
+pub static INPUT: &str = include_str!("../../input2.txt");
 fn split_number(num: i64) -> (i64, i64) {
     let s = num.to_string();
     let num_digits = s.len();
@@ -26,11 +26,10 @@ fn find_splittable_number(num: i64) -> bool {
     }
     false
 }
-fn both() ->(i64, i64){
-    let contents = fs::read_to_string("input2.txt").expect("Failed to read file");
-    
+fn both(input: &str) ->(i64, i64){
+
     // Get the first line (or use .trim() if there might be trailing newlines)
-    let line = contents.lines().next().unwrap_or("");
+    let line = input.lines().next().unwrap_or("");
     
     let mut answer:i64 = 0;
     let mut answer2:i64 = 0;
@@ -58,12 +57,12 @@ fn both() ->(i64, i64){
     return (answer, answer2)
 }
 
-pub fn a() -> i64{
-    let (answer, _answer2) = both();
+pub fn a(input: &str) -> i64{
+    let (answer, _answer2) = both(input);
     return answer
 }
 
-pub fn b() -> i64{
-    let (_answer, answer2) = both();
+pub fn b(input: &str) -> i64{
+    let (_answer, answer2) = both(input);
     return answer2
 }

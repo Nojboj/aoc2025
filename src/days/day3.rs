@@ -1,3 +1,4 @@
+pub static INPUT: &str = include_str!("../../input3.txt");
 fn find_jolta(s:&String) -> i64{ //returns index
     let mut ind1 = 0;
 
@@ -153,14 +154,9 @@ fn find_joltb(s:&String) -> i128{ //returns index
     return digit1 * 100000000000 + digit2 * 10000000000 + digit3 * 1000000000 + digit4 * 100000000 + digit5 * 10000000 + digit6 * 1000000 + digit7 * 100000 + digit8 * 10000 + digit9 * 1000 + digit10 * 100 + digit11 * 10 + digit12 
 }
 
-pub fn a() -> i32 {
+pub fn a(input: &str) -> i32 {
 
-    use std::fs;
-
-
-    let contents = fs::read_to_string("input3.txt").expect("Failed to read file");
-    
-    let numbers: Vec<String> = contents.lines()
+    let numbers: Vec<String> = input.lines()
         .map(|line| line.trim().to_string())
         .collect();
     
@@ -172,14 +168,9 @@ pub fn a() -> i32 {
     return joltage as i32;
 }
 
-pub fn b() -> i128 {
+pub fn b(input: &str) -> i128 {
 
-    use std::fs;
-
-
-    let contents = fs::read_to_string("input3.txt").expect("Failed to read file");
-    
-    let numbers: Vec<String> = contents.lines()
+    let numbers: Vec<String> = input.lines()
         .map(|line| line.trim().to_string())
         .collect();
     

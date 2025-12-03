@@ -1,11 +1,8 @@
-use std::fs;
-
-pub fn a() -> i32{
+pub static INPUT: &str = include_str!("../../input1.txt");
+pub fn a(input: &str) -> i32{
     //Read entire file and split into lines
-    let contents = fs::read_to_string("input.txt")
-        .expect("Failed to read file");
     
-    let lines: Vec<&str> = contents.lines().collect();
+    let lines: Vec<&str> = input.lines().collect();
     let mut state: i32 = 50;
     let mut counter: i32 = 0;
 
@@ -43,11 +40,9 @@ pub fn a() -> i32{
     return counter
 }
 // part 2
-pub fn b() -> i32{
-    let contents = fs::read_to_string("input.txt")
-        .expect("Failed to read file");
-    
-    let lines: Vec<&str> = contents.lines().collect();
+pub fn b(input: &str) -> i32{
+
+    let lines: Vec<&str> = input.lines().collect();
     let mut state: i32 = 50;
     let mut counter: i32 = 0;
     for line in &lines {
