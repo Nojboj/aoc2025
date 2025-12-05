@@ -10,7 +10,7 @@ where
     let elapsed = start.elapsed();
 
     println!(
-        "{} Time {} us: {answer}",
+        "{} Time: {} us, Answer: {answer}",
         type_name::<F>().trim_start_matches("aoc2024::days::"),
         elapsed.as_micros()
     );
@@ -27,7 +27,9 @@ fn main(){
     //time(day3::b, day3::INPUT);
 
     //time(day4::a, day4::INPUT);
-    time(day4::b, day4::INPUT);
+    //time(day4::b, day4::INPUT);
+    //time(day5::a, day5::INPUT);
+    time(day5::b, day5::INPUT);
     let elapsed = start.elapsed();
-    println!("Total Time {} ms", elapsed.as_micros());
+    println!("Total Time {} us", elapsed.as_micros());
 }

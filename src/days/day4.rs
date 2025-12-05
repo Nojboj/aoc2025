@@ -69,7 +69,7 @@ pub fn a(input: &str) -> i32 {
             if neighbors < 4 {accessable += 1}
         }
     }
-    println!("{}", accessable);
+    //println!("{}", accessable);
     return accessable
 }
 
@@ -150,6 +150,6 @@ pub fn b(input: &str) -> i32 {
         }
         
     }
-    println!("{}", accessable);
+    //println!("{}", accessable);
     return accessable
 }
