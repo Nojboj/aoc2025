@@ -53,18 +53,48 @@ pub fn a(input: &str) -> i32 {
     return answer //995 too high
 }
 
-use std::collections::HashSet;
+//use std::collections::HashSet;
 pub fn b(input: &str) -> i64 {
     let data = parse_file(&input);
-    let mut fresh_ids = HashSet::new();
+    /*let mut fresh_ids = HashSet::new();
     for pair in &data.pairs{
         let mut num = pair.left;
         while num <= pair.right{
-            if fresh_ids.insert(num){}
+            if fresh_ids.insert(num){println!("added {}", num)} //will take years to finish
             num +=1;
         }
         //answer += pair.right - pair.left + 1; //does not solve overlapping id's
+        println!("toodles");
+        }
+        return fresh_ids.len() as i64
+*/
+    let mut ranges: Vec<(i64, i64)> = data.pairs.iter()
+        .map(|p| (p.left as i64, p.right as i64))
+        .collect();
+    ranges.sort_by_key(|r| r.0);
+    
+    let mut merged = Vec::new();
+    for (start, end) in ranges {
+        if merged.is_empty() {
+            merged.push((start, end));
+        } else {
+            let last_idx = merged.len() - 1;
+            let (last_start, last_end) = merged[last_idx];
+            
+            // Check if ranges overlap or touch
+            if start <= last_end + 1 {
+                // Merge: extend the end if needed
+                merged[last_idx] = (last_start, last_end.max(end));
+            } else {
+                // No overlap, add as new range
+                merged.push((start, end));
+            }
+        }
     }
-
-    return fresh_ids.len() as i64
+    let mut answer: i64 = 0;
+    for (start, end) in merged {
+        answer += end - start + 1;
+    }
+    
+    answer
 }
